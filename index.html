@@ -397,9 +397,9 @@ function confeti(){
 /* ---- inicio: administrador, enlace personal y bloqueo ---- */
 const qs = new URLSearchParams(location.search);
 const TOKEN = (qs.get('t')||'').trim();
-var ADMIN = DEMO || location.hash==='#admin' || qs.has('admin');
-try{ if(ADMIN) sessionStorage.setItem('td_admin','1'); else ADMIN = sessionStorage.getItem('td_admin')==='1'; }catch(e){}
-if (ADMIN) $('admin').style.display='flex';
+var ADMIN = false;
+function setAdmin(){ ADMIN = DEMO || location.hash==='#admin' || qs.has('admin'); $('admin').style.display = ADMIN ? 'flex' : 'none'; try{ sessionStorage.removeItem('td_admin') }catch(e){} }
+setAdmin(); addEventListener('hashchange', setAdmin);
 function resetAll(){
   store.del(LOCK);
   ['ape','nom','car','dep'].forEach(id=>{const i=$(id);if(!i.readOnly)i.value='';$('w-'+id).classList.remove('bad')});
