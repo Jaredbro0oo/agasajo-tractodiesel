@@ -226,10 +226,6 @@ main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:cente
           <div><svg viewBox="0 0 34 34" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round"><circle cx="17" cy="17" r="14"/><path d="M17 9 V17 L23 21"/></svg><span><b>11:00 a 18:00</b></span></div>
           <div><svg viewBox="0 0 34 34" fill="none" stroke="url(#g)" stroke-width="2.6"><path d="M17 32 C8 21 6 17 6 13 A11 11 0 0 1 28 13 C28 17 26 21 17 32Z"/><circle cx="17" cy="13" r="4"/></svg><span><b>Travesia Rooftop Lounge</b>Vermonth Plaza Norte, Alborada 10ma etapa</span></div>
         </div>
-        <div class="notice" style="animation-delay:1.45s">
-          <svg viewBox="0 0 44 40" fill="none" stroke="#e9c66f" stroke-width="2.4" stroke-linejoin="round"><path d="M4 14 L8 4 H36 L40 14"/><path d="M4 14 C4 19 11 19 11 14 C11 19 18 19 18 14 C18 19 26 19 26 14 C26 19 33 19 33 14 C33 19 40 19 40 14 Z"/><path d="M7 19 V36 H37 V19"/><rect x="16" y="24" width="12" height="12"/></svg>
-          <span>El día del evento, las <b>sucursales de TractoDiesel y Aeropartes</b> permanecerán cerradas debido al Agasajo Navideño.</span>
-        </div>
         <p class="punt" style="animation-delay:1.6s">Agradecemos tu puntualidad.</p>
         <p class="wait" style="animation-delay:1.7s">¡TE ESPERAMOS!</p>
         <div style="animation-delay:1.8s"><svg class="holly" viewBox="0 0 150 40" aria-hidden="true"><path d="M75 20 C55 0 25 4 6 18 C26 24 50 34 75 20Z" fill="#1f5a37"/><path d="M75 20 C95 0 125 4 144 18 C124 24 100 34 75 20Z" fill="#26683f"/><circle cx="66" cy="22" r="7" fill="#c0121d"/><circle cx="84" cy="22" r="7" fill="#d22630"/><circle cx="75" cy="12" r="7" fill="#a3101a"/></svg></div>
@@ -259,7 +255,6 @@ main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:cente
         <div class="opts" role="radiogroup" aria-labelledby="w-as">
           <label class="opt"><input type="radio" name="as" value="Asistiré"><i class="box"></i><div><b>Asistiré</b><span>¡Cuenten conmigo!</span></div></label>
           <label class="opt"><input type="radio" name="as" value="No asistiré"><i class="box"></i><div><b>No asistiré</b><span>Tu respuesta será definitiva y la invitación se cerrará.</span></div></label>
-          <label class="opt"><input type="radio" name="as" value="Voy a pensarlo"><i class="box"></i><div><b>Voy a pensarlo</b><span>Talento Humano te enviará la invitación de nuevo.</span></div></label>
         </div>
         <div class="msg" id="m1" role="alert"></div>
         <div class="nav"><button type="button" class="btn ghost" data-back="s-inv">Ver invitación</button><button type="button" class="btn red" id="b1">Continuar</button></div>
@@ -287,7 +282,7 @@ main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:cente
 {
 /* ======= CONFIGURACIÓN: pega aquí la URL /exec de tu Apps Script ======= */
 const API = 'https://script.google.com/macros/s/AKfycbxP6Z0bVZ4jNoW2uEDZtyKm6FT0Ahz1hf51efdFj5SvuzELUyDoigPojcPS2x9iD0VP0Q/exec';
-const RRHH = 'rrhh@tracto-diesel.com.ec';
+const RRHH = 'contratacionrrhh46@gmail.com';
 /* ====================================================================== */
 const DEMO = !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API);
 const LOCK = 'td_agasajo26_no';
@@ -334,7 +329,7 @@ async function paso1(){
   const ok=[check('ape',words($('ape').value)>=2),check('nom',words($('nom').value)>=2),
     check('car',$('car').value.trim().length>1),check('dep',$('dep').value.trim().length>1)].every(Boolean);
   if(!ok){$('m1').textContent='Revisa los campos marcados en rojo.';const bad=document.querySelector('.fld.bad input');if(bad)bad.focus();return}
-  if(!v){$('m1').textContent='Marca una opción: Asistiré, No asistiré o Voy a pensarlo.';document.querySelector('.opts').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!v){$('m1').textContent='Marca una opción: Asistiré o No asistiré.';document.querySelector('.opts').scrollIntoView({behavior:'smooth',block:'center'});return}
   Object.assign(data,{apellidos:title($('ape').value),nombres:title($('nom').value),cargo:$('car').value.trim(),departamento:$('dep').value.trim(),asistencia:v});
   $('m1').textContent='';
   if(v!=='Asistiré'){await enviar($('b1'),$('m1'));return}
@@ -385,13 +380,13 @@ function finNo(again){
   if(!ADMIN) store.set(LOCK,'1');
   fin(`<div class="big">Gracias</div><h2>Gracias por su tiempo</h2>
   <p>${again?'Ya registraste que no asistirás al Agasajo Navideño. ':''}Esta invitación se ha cerrado.</p>
-  <p>Si cambias de decisión, solicita nuevamente el enlace a Talento Humano: <b>${esc(RRHH)}</b></p>${holly}`);
+  <p>Si cambias de decisión, consulta con Talento Humano.</p>${holly}`);
   if(!again&&!ADMIN) setTimeout(()=>{try{window.close()}catch(e){}},4000);
 }
 function finLocked(){
   if(!ADMIN) store.set(LOCK,'1');
   fin(`<div class="big">Gracias</div><h2>Tu respuesta ya fue registrada</h2>
-  <p>Con estos nombres ya se registró que no asistirás. Para cambiar tu decisión, solicita nuevamente el enlace a Talento Humano: <b>${esc(RRHH)}</b></p>${holly}`);
+  <p>Con estos nombres ya se registró que no asistirás. Si cambias de decisión, consulta con Talento Humano.</p>${holly}`);
 }
 function confeti(){
   const c=['#c8962e','#e9c66f','#b3121c','#1f5a37','#fff'];const box=$('snow');
@@ -422,7 +417,7 @@ if (TOKEN) {
       $('ape').value=r.apellidos;$('nom').value=r.nombres;$('car').value=r.cargo||'';$('dep').value=r.departamento||'';
       $('ape').readOnly=$('nom').readOnly=true; data.t=TOKEN;
       n.textContent='Enlace personal de '+r.nombres+' '+r.apellidos+': puedes cambiar tu respuesta una vez.';
-    } else n.textContent='Este enlace personal ya fue usado o no es válido. Si necesitas cambiar tu respuesta, pide uno nuevo a Talento Humano ('+RRHH+').';
+    } else n.textContent='Este enlace personal ya fue usado o no es válido. Si necesitas cambiar tu respuesta, consulta con Talento Humano.';
   }).catch(()=>{});
 } else if (store.get(LOCK) && !ADMIN) finNo(true);
 }
