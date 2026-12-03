@@ -420,8 +420,6 @@ if (TOKEN) {
     } else n.textContent='Este enlace personal ya fue usado o no es válido. Si necesitas cambiar tu respuesta, consulta con Talento Humano.';
   }).catch(()=>{});
 } else if (store.get(LOCK) && !ADMIN) finNo(true);
-/* ---- registro cerrado (1/12/2026) ---- */
-if (!ADMIN) fin(`<div class="big">Gracias</div><h2>El registro para el Agasajo Navideño está cerrado</h2><p>Ya no se reciben confirmaciones de asistencia.</p><p>Si tienes alguna consulta, comunícate con Talento Humano.</p>${holly}`);
 }
 </script>
 </body>
